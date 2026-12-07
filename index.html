@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bootleg Toolbox — tools for lossless concert recordings</title>
+<meta name="description" content="A free, open-source desktop tool for collectors of lossless concert recordings: checksums, decode tests, lossless analysis, torrents, conversions and tagging in one program. Windows and Linux.">
+<meta property="og:title" content="Bootleg Toolbox">
+<meta property="og:description" content="A modern, open-source take on Trader's Little Helper for lossless concert recordings.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bootlegtoolbox.com/">
+<meta property="og:image" content="https://raw.githubusercontent.com/bootleg-toolbox-group/bootleg-toolbox/main/docs/screenshots/main.png">
+<link rel="canonical" href="https://bootlegtoolbox.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314110f'/%3E%3Ccircle cx='22' cy='32' r='11' fill='none' stroke='%23f2a541' stroke-width='5'/%3E%3Ccircle cx='42' cy='32' r='11' fill='none' stroke='%23f2a541' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #14110f;
+    --bg-2: #1c1815;
+    --card: #221d19;
+    --line: #3a322b;
+    --text: #efe6dc;
+    --muted: #a89a8b;
+    --accent: #f2a541;
+    --accent-2: #e0662f;
+    --ok: #7fbf7f;
+    --radius: 14px;
+    --max: 1120px;
+    --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, pre { font-family: var(--mono); font-size: 0.88em; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(20,17,15,0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; letter-spacing: 0.2px; }
+  .brand:hover { text-decoration: none; }
+  .brand svg { width: 30px; height: 30px; }
+  nav.links { display: flex; gap: 26px; font-size: 15px; }
+  nav.links a { color: var(--muted); }
+  nav.links a:hover { color: var(--text); text-decoration: none; }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding: 88px 0 40px; text-align: center; }
+  .hero .wave { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.16; pointer-events: none; }
+  .eyebrow {
+    display: inline-block; font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--line); padding: 4px 12px; border-radius: 999px; background: var(--bg-2);
+  }
+  h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.08; margin: 22px auto 18px; max-width: 14ch; letter-spacing: -1px; }
+  h1 span { color: var(--accent); }
+  .lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 640px; margin: 0 auto 34px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 10px;
+    font-weight: 600; font-size: 16px; border: 1px solid var(--line); color: var(--text); background: var(--card);
+    transition: transform .12s ease, border-color .12s ease;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #1a1208; border-color: var(--accent); }
+  .btn.primary:hover { background: #f6b35c; }
+  .btn svg { width: 18px; height: 18px; }
+  .sub-cta { margin-top: 16px; font-size: 14px; color: var(--muted); }
+
+  .shot { margin: 56px auto 0; max-width: 980px; border-radius: var(--radius); border: 1px solid var(--line);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 0 6px rgba(242,165,65,0.05); overflow: hidden; background: var(--bg-2); }
+  .shot img { display: block; width: 100%; height: auto; }
+
+  /* Strip */
+  .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-2); margin-top: 72px; }
+  .strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 28px 24px; }
+  .strip div { text-align: center; }
+  .strip strong { display: block; font-size: 18px; }
+  .strip span { color: var(--muted); font-size: 14px; }
+
+  /* Sections */
+  section { padding: 88px 0 0; }
+  h2 { font-size: clamp(28px, 4vw, 38px); margin: 0 0 12px; letter-spacing: -0.5px; }
+  .section-lead { color: var(--muted); max-width: 680px; margin: 0 0 40px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; display: flex; align-items: center; gap: 10px; }
+  .card h3 i { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--accent);
+    border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; background: var(--bg-2); }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card.wide { grid-column: span 3; display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; }
+  .card.wide h3 { font-size: 20px; }
+  .verdicts { display: flex; flex-direction: column; gap: 10px; }
+  .verdict { display: flex; align-items: center; gap: 12px; font-size: 15px; background: var(--bg-2);
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+
+  /* Formats */
+  .formats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .fmt { font-family: var(--mono); font-size: 13px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); }
+  .fmt.lossy { color: var(--muted); border-style: dashed; }
+
+  /* CLI */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  pre.term {
+    margin: 0; background: #0d0b0a; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px; overflow-x: auto; color: #d9cfc4; line-height: 1.7;
+  }
+  pre.term .p { color: var(--accent); user-select: none; }
+  pre.term .c { color: #7d7166; }
+
+  /* Download */
+  .dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .dl .card h3 { font-size: 20px; }
+  .dl .card .btn { margin-top: 18px; }
+  .dl ol { margin: 12px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+  .note { margin-top: 18px; padding: 16px 18px; border-left: 3px solid var(--accent); background: var(--bg-2);
+    border-radius: 0 10px 10px 0; color: var(--muted); font-size: 15px; }
+  .note code { color: var(--text); }
+
+  /* Footer */
+  footer { margin-top: 100px; border-top: 1px solid var(--line); padding: 36px 0 48px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--text); }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .card.wide { grid-column: span 2; grid-template-columns: 1fr; }
+    .two, .dl { grid-template-columns: 1fr; }
+    .strip .wrap { grid-template-columns: repeat(2, 1fr); }
+    nav.links a.hide-sm { display: none; }
+  }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+    .card.wide { grid-column: span 1; }
+    nav.links { gap: 14px; font-size: 14px; }
+    .brand { white-space: nowrap; font-size: 15px; }
+    .hero { padding-top: 60px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#221d19" stroke="#3a322b"/><circle cx="22" cy="32" r="11" fill="none" stroke="#f2a541" stroke-width="5"/><circle cx="42" cy="32" r="11" fill="none" stroke="#f2a541" stroke-width="5"/><rect x="18" y="47" width="28" height="4" rx="2" fill="#e0662f"/></svg>
+      Bootleg Toolbox
+    </a>
+    <nav class="links">
+      <a href="#features">Features</a>
+      <a class="hide-sm" href="#cli">Command line</a>
+      <a href="#download">Download</a>
+      <a class="hide-sm" href="https://github.com/bootleg-toolbox-group/bootleg-toolbox/wiki">Docs</a>
+      <a href="https://github.com/bootleg-toolbox-group/bootleg-toolbox">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <svg class="wave" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true" id="wave"></svg>
+    <div class="wrap" style="position:relative">
+      <span class="eyebrow">Free · Open source · GPL-3.0</span>
+      <h1>Your lossless shows, <span>checked and ready</span> to trade.</h1>
+      <p class="lead">A modern, open-source take on Trader's Little Helper. Checksums, decode tests, lossless analysis, torrents, conversions and tagging in one program, with every codec built in.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/bootleg-toolbox-group/bootleg-toolbox/releases/latest/download/bootleg-toolbox-windows-x86_64.exe">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.3 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>
+          Download for Windows
+        </a>
+        <a class="btn" href="https://github.com/bootleg-toolbox-group/bootleg-toolbox/releases/latest/download/bootleg-toolbox-linux-x86_64">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"/></svg>
+          Download for Linux
+        </a>
+      </div>
+      <p class="sub-cta">Single executable, nothing to install · <a href="https://github.com/bootleg-toolbox-group/bootleg-toolbox/releases">All releases and release notes</a></p>
+
+      <div class="shot">
+        <img src="https://raw.githubusercontent.com/bootleg-toolbox-group/bootleg-toolbox/main/docs/screenshots/main.png" alt="Bootleg Toolbox main window showing a concert folder with per-track format, length, MD5 and sector boundary status" width="1600" height="1000" loading="eager">
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="wrap">
+      <div><strong>No flac, shntool or ffmpeg</strong><span>Codecs are built in</span></div>
+      <div><strong>Windows &amp; Linux</strong><span>One portable file each</span></div>
+      <div><strong>GUI and CLI</strong><span>Script most operations</span></div>
+      <div><strong>Free forever</strong><span>GPL-3.0, no ads, no account</span></div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Everything a trader needs, in one window</h2>
+      <p class="section-lead">From the moment a show lands on your disk to the moment you seed it: verify it, find out what it really is, fix it, tag it and share it.</p>
+
+      <div class="grid">
+        <div class="card wide">
+          <div>
+            <h3>Lossless? <i>analysis</i></h3>
+            <p>Find out whether a "lossless" show really is. Bootleg Toolbox looks for lossy sources and transcodes (MP3, MP2, AAC), upsampling, fake 24-bit files, lossyWAV and FM broadcasts, and spots lossy sections inside otherwise clean files. Each verdict comes with a spectrogram you can view, copy or save as PNG.</p>
+          </div>
+          <div class="verdicts" aria-label="Example verdicts">
+            <div class="verdict"><span class="dot" style="background:var(--ok)"></span>Likely lossless</div>
+            <div class="verdict"><span class="dot" style="background:#5b8dd6"></span>Unclear: worth a closer look</div>
+            <div class="verdict"><span class="dot" style="background:var(--accent)"></span>Suspicious sections detected</div>
+            <div class="verdict"><span class="dot" style="background:#d6504a"></span>Lossy source or transcode</div>
+          </div>
+        </div>
+
+        <div class="card"><h3>Checksums <i>ffp · st5 · md5 · sfv</i></h3><p>Create and verify fingerprint and checksum files. Verify reports exactly what failed and lists files missing from the checksum file.</p></div>
+        <div class="card"><h3>Decode test</h3><p>Fully decode every file to catch damaged or truncated tracks before you trade them.</p></div>
+        <div class="card"><h3>File details</h3><p>Format, length, CD-readiness, MD5 and sector boundary errors, per track and for the whole show.</p></div>
+        <div class="card"><h3>SBE fix</h3><p>Repair sector boundary errors and write fixed FLAC copies, leaving your originals untouched.</p></div>
+        <div class="card"><h3>Torrents</h3><p>Create private torrents for DIME, The Traders' Den and other trackers, and check an existing torrent piece by piece.</p></div>
+        <div class="card"><h3>Conversions</h3><p>To verified FLAC (levels 0–8), WAV, or MP3 copies at 320 kbps CBR or V0.</p></div>
+        <div class="card"><h3>Speed analysis</h3><p>Estimate tape speed errors and the correction needed to bring a show back to pitch.</p></div>
+        <div class="card"><h3>Tag &amp; rename</h3><p>Read info files, write FLAC tags and rename tracks, with every change undoable for 30 days.</p></div>
+        <div class="card"><h3>setlist.fm</h3><p>Pull the setlist for a show and write it to your tags, using your own setlist.fm API key.</p></div>
+        <div class="card"><h3>Video sources</h3><p>MediaInfo-style summaries and audio extraction from DVD-Video folders, MKV and MP4.</p></div>
+        <div class="card"><h3>WAV clean-up</h3><p>Rewrite WAV files with canonical headers without changing a single audio sample.</p></div>
+        <div class="card"><h3>Upload helpers</h3><p>Copy show details to the clipboard, and open folders straight from Explorer, Dolphin, Nautilus or Nemo.</p></div>
+      </div>
+
+      <h3 style="margin:48px 0 4px;font-size:17px">Reads what collectors actually have</h3>
+      <div class="formats">
+        <span class="fmt">FLAC</span><span class="fmt">WAV</span><span class="fmt">AIFF</span><span class="fmt">SHN</span><span class="fmt">APE</span><span class="fmt">WavPack</span><span class="fmt">ALAC</span><span class="fmt">DVD-Video</span><span class="fmt">MKV</span><span class="fmt">MP4</span>
+        <span class="fmt lossy" title="Read and flagged as lossy">MP3</span><span class="fmt lossy" title="Read and flagged as lossy">MP2</span><span class="fmt lossy" title="Read and flagged as lossy">AAC</span><span class="fmt lossy" title="Read and flagged as lossy">Vorbis</span>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-top:10px">Dashed: read and clearly flagged as lossy.</p>
+    </div>
+  </section>
+
+  <section id="cli">
+    <div class="wrap two">
+      <div>
+        <h2>Prefer a terminal?</h2>
+        <p class="section-lead" style="margin-bottom:0">Most operations are available with <code>--cli</code>, so you can verify a whole archive overnight or plug Bootleg Toolbox into your own scripts. Run <code>--cli --help</code> for the full list of commands.</p>
+      </div>
+<pre class="term"><span class="c"># see every command and option</span>
+<span class="p">$ </span>bootleg-toolbox --cli --help
+
+<span class="c"># the same executable runs the GUI</span>
+<span class="p">$ </span>bootleg-toolbox</pre>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <h2>Download</h2>
+      <p class="section-lead">Always the latest release, straight from GitHub. No installer, no account.</p>
+      <div class="dl">
+        <div class="card">
+          <h3>Windows</h3>
+          <p>64-bit (x86_64).</p>
+          <ol>
+            <li>Download <code>bootleg-toolbox-windows-x86_64.exe</code>.</li>
+            <li>Run it. That's it.</li>
+          </ol>
+          <a class="btn primary" href="https://github.com/bootleg-toolbox-group/bootleg-toolbox/releases/latest/download/bootleg-toolbox-windows-x86_64.exe">Download .exe</a>
+        </div>
+        <div class="card">
+          <h3>Linux</h3>
+          <p>64-bit (x86_64).</p>
+          <ol>
+            <li>Download <code>bootleg-toolbox-linux-x86_64</code>.</li>
+            <li><code>chmod +x bootleg-toolbox-linux-x86_64</code> and run it. The app can add itself to your desktop menu.</li>
+          </ol>
+          <a class="btn primary" href="https://github.com/bootleg-toolbox-group/bootleg-toolbox/releases/latest/download/bootleg-toolbox-linux-x86_64">Download for Linux</a>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong style="color:var(--text)">About Windows SmartScreen.</strong> The Windows executable is not code-signed yet, so Windows may warn you the first time you run it. You can check that the file you downloaded is exactly the one GitHub built from the public source code:
+        <br><code>gh attestation verify bootleg-toolbox-windows-x86_64.exe --repo bootleg-toolbox-group/bootleg-toolbox</code>
+        <br>SHA-256 checksums are also published with every release in <code>SHA256SUMS.txt</code>.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Rattlehead80 · Released under the <a href="https://github.com/bootleg-toolbox-group/bootleg-toolbox/blob/main/LICENSE">GPL-3.0</a></div>
+    <nav>
+      <a href="https://github.com/bootleg-toolbox-group/bootleg-toolbox/wiki">Documentation</a>
+      <a href="https://github.com/bootleg-toolbox-group/bootleg-toolbox/releases">Releases</a>
+      <a href="https://github.com/bootleg-toolbox-group/bootleg-toolbox/issues">Report a bug</a>
+      <a href="https://github.com/bootleg-toolbox-group/bootleg-toolbox/blob/main/SECURITY.md">Security</a>
+      <a href="https://github.com/bootleg-toolbox-group/bootleg-toolbox/blob/main/THIRD-PARTY.md">Third-party licences</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Decorative waveform in the hero background
+  (function () {
+    var svg = document.getElementById('wave');
+    if (!svg) return;
+    var w = 1200, h = 400, bars = 150, out = '';
+    var seed = 7;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for (var i = 0; i < bars; i++) {
+      var x = i * (w / bars);
+      var env = Math.sin(Math.PI * i / bars) * 0.8 + 0.2;
+      var amp = (0.25 + 0.75 * rnd()) * env * (h * 0.42);
+      out += '<rect x="' + x.toFixed(1) + '" y="' + (h / 2 - amp).toFixed(1) + '" width="' + (w / bars * 0.55).toFixed(1) +
+             '" height="' + (amp * 2).toFixed(1) + '" rx="2" fill="#f2a541"/>';
+    }
+    svg.innerHTML = out;
+  })();
+</script>
+</body>
+</html>
