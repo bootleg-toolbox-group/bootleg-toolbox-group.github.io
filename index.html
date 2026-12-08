@@ -168,6 +168,16 @@
   }
   pre.term .p { color: var(--accent); user-select: none; }
   pre.term .c { color: #7d7166; }
+  .term-win { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #0d0b0a; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+  .term-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: #1a1613; border-bottom: 1px solid var(--line); }
+  .term-bar span { width: 11px; height: 11px; border-radius: 50%; background: #3a322b; }
+  .term-bar em { margin-left: 8px; font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .term-win pre.term { border: 0; border-radius: 0; min-height: 260px; margin: 0; white-space: pre-wrap; }
+  pre.term .o { color: #bfb3a6; }
+  pre.term .ok { color: #7fbf7f; }
+  pre.term .err { color: #ff8a7a; }
+  pre.term .cur { display: inline-block; width: .6em; height: 1.1em; vertical-align: text-bottom; background: var(--accent); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
 
   /* Download */
   .dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
@@ -325,7 +335,7 @@
         <div class="card has-video" data-i="6" data-title="Conversions"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></span><h3>Conversions</h3><p>To verified FLAC (levels 0–8), WAV, or MP3 copies at 320 kbps CBR or V0. WAV files can also be cleaned up to canonical headers without touching the audio.</p><span class="watch"><span class="play-dot"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M1 0.5v9l8-4.5z"/></svg></span>Watch it in action</span></div>
         <div class="card has-video" data-i="7" data-title="Speed analysis"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.2"/></svg></span><h3>Speed analysis</h3><p>Estimate tape speed errors and the correction needed to bring a show back to pitch.</p><span class="watch"><span class="play-dot"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M1 0.5v9l8-4.5z"/></svg></span>Watch it in action</span></div>
         <div class="card has-video" data-i="8" data-title="Tag &amp; rename"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg></span><h3>Tag &amp; rename</h3><p>Read info files, write FLAC tags and rename tracks, with every change undoable for 30 days.</p><span class="watch"><span class="play-dot"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M1 0.5v9l8-4.5z"/></svg></span>Watch it in action</span></div>
-        <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></span><h3>setlist.fm</h3><p>Fetch the setlist of a show from setlist.fm, with your own free API key, and save it as a text file beside the tracks.</p></div>
+        <div class="card has-video" data-i="9" data-title="setlist.fm"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></span><h3>setlist.fm</h3><p>Fetch the setlist of a show from setlist.fm, with your own free API key, and save it as a text file beside the tracks.</p><span class="watch"><span class="play-dot"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M1 0.5v9l8-4.5z"/></svg></span>Watch it in action</span></div>
         <div class="card has-video" data-i="10" data-title="Video sources"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></svg></span><h3>Video sources</h3><p>MediaInfo-style summaries and audio extraction from DVD-Video folders, MKV and MP4.</p><span class="watch"><span class="play-dot"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M1 0.5v9l8-4.5z"/></svg></span>Watch it in action</span></div>
         <div class="card has-video" data-i="11" data-title="Share card &amp; helpers"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></span><h3>Share card &amp; helpers</h3><p>Save a ready-to-post image of a show and its checks, copy show details to the clipboard, and open folders straight from Explorer, Dolphin, Nautilus or Nemo.</p><span class="watch"><span class="play-dot"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M1 0.5v9l8-4.5z"/></svg></span>Watch it in action</span></div>
       </div>
@@ -349,11 +359,14 @@
         <h2>Prefer a terminal?</h2>
         <p class="section-lead" style="margin-bottom:0">Most operations are available with <code>--cli</code>, so you can verify a whole archive overnight or plug Bootleg Toolbox into your own scripts. Run <code>--cli --help</code> for the full list of commands.</p>
       </div>
-<pre class="term"><span class="c"># see every command and option</span>
+<div class="term-win" aria-label="Terminal demo">
+        <div class="term-bar"><span></span><span></span><span></span><em>bootleg-toolbox</em></div>
+        <pre class="term" id="term"><span class="c"># see every command and option</span>
 <span class="p">$ </span>bootleg-toolbox --cli --help
 
 <span class="c"># the same executable runs the GUI</span>
 <span class="p">$ </span>bootleg-toolbox</pre>
+      </div>
     </div>
   </section>
 
@@ -441,7 +454,7 @@
     svg.innerHTML = out;
   })();
 
-  var CLIPS = {"0": [{"src": "media/lossless.mp4", "poster": "media/lossless-poster.jpg", "label": "Verdict", "cap": "Check \u203a Lossless? flags the transcoded track 03 as Lossy (MP3 traces) and opens its spectrogram."}, {"src": "media/lossless-report.mp4", "poster": "media/lossless-report-poster.jpg", "label": "Diagnosis", "cap": "Click a verdict to read the full diagnosis, down to the reasoning behind it."}], "1": [{"src": "media/checksums.mp4", "poster": "media/checksums-poster.jpg", "label": "Create & verify", "cap": "Create .ffp and .st5 files for the whole show, then verify them: all 16 checksums OK."}, {"src": "media/verify-error.mp4", "poster": "media/verify-error-poster.jpg", "label": "Damaged copy", "cap": "Verify decodes the audio, so a damaged copy is caught at once, down to the exact track."}], "3": [{"src": "media/add-show.mp4", "poster": "media/add-show-poster.jpg", "label": "Drop a show", "cap": "Drop a folder and every track is listed with its format, length, MD5 and SBE status."}], "5": [{"src": "media/torrent.mp4", "poster": "media/torrent-poster.jpg", "label": "Create a torrent", "cap": "A private torrent is created for the show, and the log tells you exactly where it was saved."}], "11": [{"src": "media/share-card.mp4", "poster": "media/share-card-poster.jpg", "label": "Share card", "cap": "Share \u203a Share card\u2026 saves a ready-to-post image with the show's checks and a spectrogram."}], "hero": {"src": "media/add-show.mp4", "poster": "media/add-show-poster.jpg", "label": "Drop a show", "cap": "Drop a folder and every track is listed with its format, length, MD5 and SBE status."}, "2": [{"src": "media/decode-test.mp4", "poster": "media/decode-test-poster.jpg", "label": "Decode test", "cap": "Decode test plays every track through to the last sample, so a truncated file is caught at once, with exactly how much audio is missing."}], "4": [{"src": "media/sbe-fix.mp4", "poster": "media/sbe-fix-poster.jpg", "label": "SBE fix", "cap": "Sector boundary errors are flagged before you burn; SBE fix writes corrected copies to a new folder and leaves your originals untouched."}], "6": [{"src": "media/conversions.mp4", "poster": "media/conversions-poster.jpg", "label": "WAV to FLAC", "cap": "WAV to FLAC level 8, each file decoded again and verified, then a fresh FFP is written for the show."}], "7": [{"src": "media/speed.mp4", "poster": "media/speed-poster.jpg", "label": "Speed?", "cap": "Speed? checks the band's tuning against A = 440 Hz and tells you how far the tape ran fast, and how to correct it."}], "8": [{"src": "media/tag-rename.mp4", "poster": "media/tag-rename-poster.jpg", "label": "Tag & rename", "cap": "Tags and file names are read from the info file, previewed before anything is written, and can be undone from the Edit menu."}], "10": [{"src": "media/video-sources.mp4", "poster": "media/video-sources-poster.jpg", "label": "Video sources", "cap": "Concert videos are read too: lossy soundtracks are flagged at once, Media info describes the file, and Extract audio saves the original stream."}]};
+  var CLIPS = {"0": [{"src": "media/lossless.mp4", "poster": "media/lossless-poster.jpg", "label": "Verdict", "cap": "Check \u203a Lossless? flags the transcoded track 03 as Lossy (MP3 traces) and opens its spectrogram."}, {"src": "media/lossless-report.mp4", "poster": "media/lossless-report-poster.jpg", "label": "Diagnosis", "cap": "Click a verdict to read the full diagnosis, down to the reasoning behind it."}], "1": [{"src": "media/checksums.mp4", "poster": "media/checksums-poster.jpg", "label": "Create & verify", "cap": "Create .ffp and .st5 files for the whole show, then verify them: all 16 checksums OK."}, {"src": "media/verify-error.mp4", "poster": "media/verify-error-poster.jpg", "label": "Damaged copy", "cap": "Verify decodes the audio, so a damaged copy is caught at once, down to the exact track."}], "3": [{"src": "media/add-show.mp4", "poster": "media/add-show-poster.jpg", "label": "Drop a show", "cap": "Drop a folder and every track is listed with its format, length, MD5 and SBE status."}], "5": [{"src": "media/torrent.mp4", "poster": "media/torrent-poster.jpg", "label": "Create a torrent", "cap": "A private torrent is created for the show, and the log tells you exactly where it was saved."}], "11": [{"src": "media/share-card.mp4", "poster": "media/share-card-poster.jpg", "label": "Share card", "cap": "Share \u203a Share card\u2026 saves a ready-to-post image with the show's checks and a spectrogram."}], "hero": {"src": "media/add-show.mp4", "poster": "media/add-show-poster.jpg", "label": "Drop a show", "cap": "Drop a folder and every track is listed with its format, length, MD5 and SBE status."}, "2": [{"src": "media/decode-test.mp4", "poster": "media/decode-test-poster.jpg", "label": "Decode test", "cap": "Decode test plays every track through to the last sample, so a truncated file is caught at once, with exactly how much audio is missing."}], "4": [{"src": "media/sbe-fix.mp4", "poster": "media/sbe-fix-poster.jpg", "label": "SBE fix", "cap": "Sector boundary errors are flagged before you burn; SBE fix writes corrected copies to a new folder and leaves your originals untouched."}], "6": [{"src": "media/conversions.mp4", "poster": "media/conversions-poster.jpg", "label": "WAV to FLAC", "cap": "WAV to FLAC level 8, each file decoded again and verified, then a fresh FFP is written for the show."}], "7": [{"src": "media/speed.mp4", "poster": "media/speed-poster.jpg", "label": "Speed?", "cap": "Speed? checks the band's tuning against A = 440 Hz and tells you how far the tape ran fast, and how to correct it."}], "8": [{"src": "media/tag-rename.mp4", "poster": "media/tag-rename-poster.jpg", "label": "Tag & rename", "cap": "Tags and file names are read from the info file, previewed before anything is written, and can be undone from the Edit menu."}], "10": [{"src": "media/video-sources.mp4", "poster": "media/video-sources-poster.jpg", "label": "Video sources", "cap": "Concert videos are read too: lossy soundtracks are flagged at once, Media info describes the file, and Extract audio saves the original stream."}], "9": [{"src": "media/setlist.mp4", "poster": "media/setlist-poster.jpg", "label": "setlist.fm", "cap": "One click fetches the show's setlist from setlist.fm, with your own free API key, and saves it as a text file beside the tracks."}]};
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
 
@@ -484,6 +497,44 @@
   box.querySelector('.lb-close').addEventListener('click', closeLightbox);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) closeLightbox(); });
   if (hero) hero.addEventListener('click', function () { openLightbox('Drop a show', [CLIPS.hero], 0); });
+
+
+  // Animated terminal: types each command, then prints its real output; loops while visible
+  var TERM_SCRIPT = [
+    { c: '# see every command and option' },
+    { cmd: 'bootleg-toolbox --cli --help' },
+    { c: '# the same executable runs the GUI' },
+    { cmd: 'bootleg-toolbox' }
+  ];
+  (function () {
+    var el = document.getElementById('term'); if (!el || reduce) return;
+    function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    var running = false, visible = false, timer = null;
+    function wait(ms) { return new Promise(function (r) { timer = setTimeout(r, ms); }); }
+    async function run() {
+      running = true;
+      while (visible) {
+        el.innerHTML = '';
+        for (var i = 0; i < TERM_SCRIPT.length && visible; i++) {
+          var st = TERM_SCRIPT[i];
+          if (st.c) { el.innerHTML += '<span class="c">' + esc(st.c) + '</span>\n'; await wait(350); continue; }
+          if (st.cmd) {
+            el.insertAdjacentHTML('beforeend', '<span class="p">$ </span><span class="typing"></span><span class="cur"></span>');
+            var ts = el.querySelectorAll('.typing'), tgt = ts[ts.length - 1];
+            for (var k = 0; k < st.cmd.length && visible; k++) { tgt.textContent += st.cmd[k]; await wait(38 + Math.random() * 45); }
+            await wait(450); var cur = el.querySelector('.cur'); if (cur) cur.remove();
+            tgt.classList.remove('typing'); el.insertAdjacentHTML('beforeend', '\n');
+            (st.out || []).forEach(function (o) { el.insertAdjacentHTML('beforeend', '<span class="' + (o.k || 'o') + '">' + esc(o.t) + '</span>\n'); });
+            el.insertAdjacentHTML('beforeend', '\n'); await wait(st.out ? 1400 : 700);
+          }
+        }
+        el.insertAdjacentHTML('beforeend', '<span class="p">$ </span><span class="cur"></span>');
+        await wait(4000);
+      }
+      running = false;
+    }
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && !running) run(); }, { threshold: 0.5 }).observe(el);
+  })();
 
   // amber glow following the mouse on feature cards
   document.querySelectorAll('.grid .card').forEach(function (c) {
