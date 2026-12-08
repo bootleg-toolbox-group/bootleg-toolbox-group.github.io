@@ -119,6 +119,18 @@
 
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 20px; }
+  .grid .card { position: relative; overflow: hidden; transition: transform .2s ease, border-color .2s ease, background-color .2s ease, box-shadow .2s ease; }
+  .grid .card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s ease;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(242,165,65,0.14), transparent 70%); }
+  .grid .card > * { position: relative; }
+  .grid .card:hover { transform: translateY(-4px) scale(1.02); border-color: rgba(242,165,65,0.55); background-color: #29221c;
+    box-shadow: 0 16px 36px rgba(0,0,0,0.45), 0 0 0 1px rgba(242,165,65,0.12); }
+  .grid .card:hover::before { opacity: 1; }
+  .ic { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; margin-bottom: 14px;
+    color: var(--accent); background: rgba(242,165,65,0.10); border: 1px solid rgba(242,165,65,0.18); transition: background-color .2s ease, transform .2s ease; }
+  .ic svg { width: 22px; height: 22px; }
+  .grid .card:hover .ic { background: rgba(242,165,65,0.2); transform: rotate(-6deg); }
+  @media (prefers-reduced-motion: reduce) { .grid .card, .ic { transition: none; } .grid .card:hover { transform: none; } .grid .card:hover .ic { transform: none; } }
   .card h3 { margin: 0 0 6px; font-size: 17px; display: flex; align-items: center; gap: 10px; }
   .card h3 i { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--accent);
     border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; background: var(--bg-2); }
@@ -268,19 +280,18 @@
       <p class="section-lead">From the moment a show lands on your disk to the moment you seed it: verify it, find out what it really is, fix it, tag it and share it.</p>
 
       <div class="grid">
-        <div class="card"><h3>Lossless? <i>analysis</i></h3><p>Detects lossy sources and transcodes (MP3, MP2, AAC), upsampling, fake 24-bit, lossyWAV and FM broadcasts, with a full written diagnosis and a spectrogram.</p></div>
-        <div class="card"><h3>Checksums <i>ffp · st5 · md5 · sfv</i></h3><p>Create and verify fingerprint and checksum files. Verify reports exactly what failed and lists files missing from the checksum file.</p></div>
-        <div class="card"><h3>Decode test</h3><p>Fully decode every file to catch damaged or truncated tracks before you trade them.</p></div>
-        <div class="card"><h3>File details</h3><p>Format, length, CD-readiness, MD5 and sector boundary errors, per track and for the whole show.</p></div>
-        <div class="card"><h3>SBE fix</h3><p>Repair sector boundary errors and write fixed FLAC copies, leaving your originals untouched.</p></div>
-        <div class="card"><h3>Torrents</h3><p>Create private torrents for DIME, The Traders' Den and other trackers, and check an existing torrent piece by piece.</p></div>
-        <div class="card"><h3>Conversions</h3><p>To verified FLAC (levels 0–8), WAV, or MP3 copies at 320 kbps CBR or V0.</p></div>
-        <div class="card"><h3>Speed analysis</h3><p>Estimate tape speed errors and the correction needed to bring a show back to pitch.</p></div>
-        <div class="card"><h3>Tag &amp; rename</h3><p>Read info files, write FLAC tags and rename tracks, with every change undoable for 30 days.</p></div>
-        <div class="card"><h3>setlist.fm</h3><p>Pull the setlist for a show and write it to your tags, using your own setlist.fm API key.</p></div>
-        <div class="card"><h3>Video sources</h3><p>MediaInfo-style summaries and audio extraction from DVD-Video folders, MKV and MP4.</p></div>
-        <div class="card"><h3>WAV clean-up</h3><p>Rewrite WAV files with canonical headers without changing a single audio sample.</p></div>
-        <div class="card"><h3>Share card &amp; helpers</h3><p>Save a ready-to-post image of a show and its checks, copy show details to the clipboard, and open folders straight from Explorer, Dolphin, Nautilus or Nemo.</p></div>
+        <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h2l2-6 3 13 3-16 3 13 2-6 1 2h4"/></svg></span><h3>Lossless? <i>analysis</i></h3><p>Detects lossy sources and transcodes (MP3, MP2, AAC), upsampling, fake 24-bit, lossyWAV and FM broadcasts, with a full written diagnosis and a spectrogram.</p></div>
+        <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Checksums <i>ffp · st5 · md5 · sfv</i></h3><p>Create and verify fingerprint and checksum files. Verify reports exactly what failed and lists files missing from the checksum file.</p></div>
+        <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg></span><h3>Decode test</h3><p>Fully decode every file to catch damaged or truncated tracks before you trade them.</p></div>
+        <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span><h3>File details</h3><p>Format, length, CD-readiness, MD5 and sector boundary errors, per track and for the whole show.</p></div>
+        <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><h3>SBE fix</h3><p>Repair sector boundary errors and write fixed FLAC copies, leaving your originals untouched.</p></div>
+        <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></span><h3>Torrents</h3><p>Create private torrents for DIME, The Traders' Den and other trackers, and check an existing torrent piece by piece.</p></div>
+        <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></span><h3>Conversions</h3><p>To verified FLAC (levels 0–8), WAV, or MP3 copies at 320 kbps CBR or V0. WAV files can also be cleaned up to canonical headers without touching the audio.</p></div>
+        <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.2"/></svg></span><h3>Speed analysis</h3><p>Estimate tape speed errors and the correction needed to bring a show back to pitch.</p></div>
+        <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg></span><h3>Tag &amp; rename</h3><p>Read info files, write FLAC tags and rename tracks, with every change undoable for 30 days.</p></div>
+        <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></span><h3>setlist.fm</h3><p>Pull the setlist for a show and write it to your tags, using your own setlist.fm API key.</p></div>
+        <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></svg></span><h3>Video sources</h3><p>MediaInfo-style summaries and audio extraction from DVD-Video folders, MKV and MP4.</p></div>
+        <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></span><h3>Share card &amp; helpers</h3><p>Save a ready-to-post image of a show and its checks, copy show details to the clipboard, and open folders straight from Explorer, Dolphin, Nautilus or Nemo.</p></div>
       </div>
 
       <h3 style="margin:48px 0 4px;font-size:17px">Reads what collectors actually have</h3>
@@ -386,6 +397,15 @@
     } else {
       vids.forEach(function (v) { v.controls = true; v.preload = 'metadata'; });
     }
+
+    // Amber glow that follows the mouse inside feature cards
+    document.querySelectorAll('.grid .card').forEach(function (c) {
+      c.addEventListener('mousemove', function (e) {
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
 
     var box = document.getElementById('lightbox'), bv = document.getElementById('lightbox-video');
     function open(src, poster) {
