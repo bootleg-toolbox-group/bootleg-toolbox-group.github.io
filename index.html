@@ -172,7 +172,9 @@
   .term-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: #1a1613; border-bottom: 1px solid var(--line); }
   .term-bar span { width: 11px; height: 11px; border-radius: 50%; background: #3a322b; }
   .term-bar em { margin-left: 8px; font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .term-win pre.term { border: 0; border-radius: 0; min-height: 260px; margin: 0; white-space: pre-wrap; }
+  .term-win pre.term { border: 0; border-radius: 0; height: 430px; overflow: hidden; margin: 0; white-space: pre-wrap; font-size: 12.5px; line-height: 1.65; }
+  #cli .two { grid-template-columns: 1fr 1.55fr; }
+  @media (max-width: 900px) { #cli .two { grid-template-columns: 1fr; } .term-win pre.term { height: 380px; font-size: 11.5px; } }
   pre.term .o { color: #bfb3a6; }
   pre.term .ok { color: #7fbf7f; }
   pre.term .err { color: #ff8a7a; }
@@ -357,12 +359,12 @@
     <div class="wrap two">
       <div>
         <h2>Prefer a terminal?</h2>
-        <p class="section-lead" style="margin-bottom:0">Most operations are available with <code>--cli</code>, so you can verify a whole archive overnight or plug Bootleg Toolbox into your own scripts. Run <code>--cli --help</code> for the full list of commands.</p>
+        <p class="section-lead" style="margin-bottom:0">Most operations are available with <code>--cli</code>, so you can verify a whole archive overnight or plug Bootleg Toolbox into your own scripts. Run <code>--cli help</code> for the full list of commands.</p>
       </div>
 <div class="term-win" aria-label="Terminal demo">
         <div class="term-bar"><span></span><span></span><span></span><em>bootleg-toolbox</em></div>
         <pre class="term" id="term"><span class="c"># see every command and option</span>
-<span class="p">$ </span>bootleg-toolbox --cli --help
+<span class="p">$ </span>bootleg-toolbox --cli help
 
 <span class="c"># the same executable runs the GUI</span>
 <span class="p">$ </span>bootleg-toolbox</pre>
@@ -500,17 +502,12 @@
 
 
   // Animated terminal: types each command, then prints its real output; loops while visible
-  var TERM_SCRIPT = [
-    { c: '# see every command and option' },
-    { cmd: 'bootleg-toolbox --cli --help' },
-    { c: '# the same executable runs the GUI' },
-    { cmd: 'bootleg-toolbox' }
-  ];
+  var TERM_SCRIPT = [{"c": "# Every action of the window also runs from the command line"}, {"cmd": "bootleg-toolbox --cli help", "out": [{"t": "Bootleg Toolbox 0.2.2"}, {"t": "…"}, {"t": "Commands"}, {"t": "  details            File details"}, {"t": "  verify             Verify the checksum files (.ffp, .st5, .md5, .sfv)"}, {"t": "  create             Create the checksum files"}, {"t": "  test               Decode test"}, {"t": "…"}, {"t": "  lossless           Lossless origin check"}, {"t": "  speed              Tape speed check"}]}, {"c": "# Verify the checksums of a show (FFP and ST5)"}, {"cmd": "bootleg-toolbox --cli verify \"Tom Petty - 2000-10-28 - Mountain View, CA (AUD)\"", "out": [{"t": "  OK   [/tmp/btdemo/shows/clean/Tom Petty - 2000-10-28 - Mountain View, CA (AUD)/04 2000-10-28.flac] FFP OK", "k": "ok"}, {"t": "…"}, {"t": "  OK   [/tmp/btdemo/shows/clean/Tom Petty - 2000-10-28 - Mountain View, CA (AUD)/08 2000-10-28.flac] FFP OK, ST5 OK", "k": "ok"}, {"t": "  OK   [/tmp/btdemo/shows/clean/Tom Petty - 2000-10-28 - Mountain View, CA (AUD)] All 16 checksums OK", "k": "ok"}, {"t": "OK   Tom Petty - 2000-10-28 - Mountain View, CA (AUD): all 16 checksums OK", "k": "ok"}, {"t": "16 checksum(s) verified: 16 OK", "k": "ok"}]}, {"c": "# Lossless? on a show where track 03 went through MP3"}, {"cmd": "bootleg-toolbox --cli lossless \"Tom Petty - 2000-10-28 - Mountain View, CA (AUD)\"", "out": [{"t": "…"}, {"t": "  ERR  [/tmp/btdemo/shows/trap/Tom Petty - 2000-10-28 - Mountain View, CA (AUD)/03 2000-10-28.flac] Source: Lossy (MP3 traces)", "k": "err"}, {"t": "      03 2000-10-28.flac: • MP3 coding traces found (39.0 % of the bands, 153 standard deviations above chance)"}, {"t": "      03 2000-10-28.flac: • Edge of the lowpass: 331 dB per octave"}, {"t": "      03 2000-10-28.flac: • Steep lowpass at 16.7 kHz (46 dB drop)"}, {"t": "      03 2000-10-28.flac: • Encoder holes just below the cutoff: 23 dB"}, {"t": "…"}, {"t": "      Tom Petty - 2000-10-28 - Mountain View, CA (AUD): 7 Lossless, 1 Lossy (MP3 traces)"}, {"t": "8 file(s) checked for lossless origin: 7 OK, 1 error(s)", "k": "err"}]}];
   (function () {
     var el = document.getElementById('term'); if (!el || reduce) return;
     function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
     var running = false, visible = false, timer = null;
-    function wait(ms) { return new Promise(function (r) { timer = setTimeout(r, ms); }); }
+    function wait(ms) { el.scrollTop = el.scrollHeight; return new Promise(function (r) { timer = setTimeout(function () { el.scrollTop = el.scrollHeight; r(); }, ms); }); }
     async function run() {
       running = true;
       while (visible) {
