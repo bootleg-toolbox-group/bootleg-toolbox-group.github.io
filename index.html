@@ -137,9 +137,28 @@
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
 
   /* Formats */
-  .formats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .fmt { font-family: var(--mono); font-size: 13px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); }
-  .fmt.lossy { color: var(--muted); border-style: dashed; }
+  .formats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .fmt { position: relative; font-family: var(--mono); font-size: 13px; padding: 5px 11px; border-radius: 7px; cursor: default;
+    transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease; }
+  .fmt.lossless { color: #f6c27e; background: rgba(242,165,65,0.14); border: 1px solid rgba(242,165,65,0.35); }
+  .fmt.lossy { color: var(--muted); background: rgba(255,255,255,0.03); border: 1px dashed var(--line); }
+  .fmt.container { color: var(--text); background: transparent; border: 1px solid rgba(239,230,220,0.45); }
+  .fmt:hover, .fmt:focus-visible { transform: translateY(-2px); outline: none; }
+  .fmt.lossless:hover, .fmt.lossless:focus-visible { background: rgba(242,165,65,0.24); box-shadow: 0 6px 16px rgba(242,165,65,0.12); }
+  .fmt.lossy:hover, .fmt.lossy:focus-visible { color: var(--text); }
+  .fmt.container:hover, .fmt.container:focus-visible { background: rgba(239,230,220,0.08); }
+  .fmt::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translate(-50%, 4px);
+    width: max-content; max-width: 240px; padding: 7px 10px; border-radius: 8px; background: #efe6dc; color: #1a1410;
+    font: 500 13px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center;
+    opacity: 0; pointer-events: none; transition: opacity .15s ease, transform .15s ease; z-index: 5; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+  .fmt::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); border: 6px solid transparent;
+    border-top-color: #efe6dc; border-bottom: 0; opacity: 0; transition: opacity .15s ease; z-index: 5; }
+  .fmt:hover::after, .fmt:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+  .fmt:hover::before, .fmt:focus-visible::before { opacity: 1; }
+  .formats { align-items: center; }
+  .fmt-label { flex: 0 0 170px; color: var(--muted); font-family: var(--mono); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+  @media (max-width: 600px) { .fmt-label { flex-basis: 100%; margin-top: 6px; } }
+  @media (prefers-reduced-motion: reduce) { .fmt { transition: none; } .fmt:hover { transform: none; } }
 
   /* CLI */
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
@@ -294,12 +313,16 @@
         <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></span><h3>Share card &amp; helpers</h3><p>Save a ready-to-post image of a show and its checks, copy show details to the clipboard, and open folders straight from Explorer, Dolphin, Nautilus or Nemo.</p></div>
       </div>
 
-      <h3 style="margin:48px 0 4px;font-size:17px">Reads what collectors actually have</h3>
-      <div class="formats">
-        <span class="fmt">FLAC</span><span class="fmt">WAV</span><span class="fmt">AIFF</span><span class="fmt">SHN</span><span class="fmt">APE</span><span class="fmt">WavPack</span><span class="fmt">ALAC</span><span class="fmt">DVD-Video</span><span class="fmt">MKV</span><span class="fmt">MP4</span>
-        <span class="fmt lossy" title="Read and flagged as lossy">MP3</span><span class="fmt lossy" title="Read and flagged as lossy">MP2</span><span class="fmt lossy" title="Read and flagged as lossy">AAC</span><span class="fmt lossy" title="Read and flagged as lossy">Vorbis</span>
+      <h3 style="margin:48px 0 12px;font-size:17px">Reads what collectors actually have</h3>
+      <div class="formats"><span class="fmt-label">Lossless</span>
+        <span class="fmt lossless" tabindex="0" data-tip="Free Lossless Audio Codec, the trading standard">FLAC</span><span class="fmt lossless" tabindex="0" data-tip="Uncompressed PCM audio">WAV</span><span class="fmt lossless" tabindex="0" data-tip="Uncompressed audio, Apple flavour">AIFF</span><span class="fmt lossless" tabindex="0" data-tip="Monkey's Audio, lossless">APE</span><span class="fmt lossless" tabindex="0" data-tip="Shorten, the classic of the 90s tape trees">SHN</span><span class="fmt lossless" tabindex="0" data-tip="Lossless, including hybrid files">WavPack</span><span class="fmt lossless" tabindex="0" data-tip="Apple Lossless">ALAC</span>
       </div>
-      <p style="color:var(--muted);font-size:14px;margin-top:10px">Dashed: read and clearly flagged as lossy.</p>
+      <div class="formats"><span class="fmt-label">Lossy, flagged</span>
+        <span class="fmt lossy" tabindex="0" data-tip="Read and flagged as lossy">MP3</span><span class="fmt lossy" tabindex="0" data-tip="Read and flagged as lossy">MP2</span><span class="fmt lossy" tabindex="0" data-tip="Read and flagged as lossy">AAC</span><span class="fmt lossy" tabindex="0" data-tip="Read and flagged as lossy">Ogg Vorbis</span>
+      </div>
+      <div class="formats"><span class="fmt-label">Containers &amp; video</span>
+        <span class="fmt container" tabindex="0" data-tip="ALAC or AAC inside an MP4 container">M4A</span><span class="fmt container" tabindex="0" data-tip="Matroska audio">MKA</span><span class="fmt container" tabindex="0" data-tip="Video files: details, media info and audio extraction">MP4/MOV</span><span class="fmt container" tabindex="0" data-tip="Matroska video: details, media info and audio extraction">MKV</span><span class="fmt container" tabindex="0" data-tip="VIDEO_TS folders: titles, chapters and audio extraction">DVD folders</span>
+      </div>
     </div>
   </section>
 
