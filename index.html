@@ -9,7 +9,7 @@
 <meta property="og:description" content="A modern, open-source take on Trader's Little Helper for lossless concert recordings.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bootlegtoolbox.com/">
-<meta property="og:image" content="https://raw.githubusercontent.com/bootleg-toolbox-group/bootleg-toolbox/main/docs/screenshots/main.png">
+<meta property="og:image" content="https://bootlegtoolbox.com/media/screenshot-home.png">
 <link rel="canonical" href="https://bootlegtoolbox.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314110f'/%3E%3Ccircle cx='22' cy='32' r='11' fill='none' stroke='%23f2a541' stroke-width='5'/%3E%3Ccircle cx='42' cy='32' r='11' fill='none' stroke='%23f2a541' stroke-width='5'/%3E%3C/svg%3E">
 <style>
@@ -80,7 +80,27 @@
 
   .shot { margin: 56px auto 0; max-width: 980px; border-radius: var(--radius); border: 1px solid var(--line);
     box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 0 6px rgba(242,165,65,0.05); overflow: hidden; background: var(--bg-2); }
-  .shot img { display: block; width: 100%; height: auto; }
+  .shot img, .shot video { display: block; width: 100%; height: auto; }
+  video.demo { cursor: zoom-in; background: #faf7f2; }
+
+  /* Demos */
+  .demo-row { display: grid; grid-template-columns: 1fr 1.9fr; gap: 40px; align-items: center; margin-bottom: 64px; }
+  .demo-row.flip { grid-template-columns: 1.9fr 1fr; }
+  .demo-row.flip .demo-text { order: 2; }
+  .demo-text h3 { font-size: 22px; margin: 0 0 10px; }
+  .demo-text p { color: var(--muted); margin: 0 0 18px; }
+  .demo-text b { color: var(--text); font-weight: 600; }
+  .demo-text em { color: #ff8a7a; font-style: normal; }
+  .demo-media { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+  .demo-media video { display: block; width: 100%; height: auto; }
+  .enlarge { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+  .enlarge:hover { color: var(--text); border-color: var(--accent); }
+
+  /* Lightbox */
+  .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(8,6,5,0.92); display: none; align-items: center; justify-content: center; padding: 3vh 3vw; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox video { max-width: 100%; max-height: 100%; border-radius: 10px; box-shadow: 0 30px 90px rgba(0,0,0,0.7); cursor: default; background: #faf7f2; }
+  .lightbox .close { position: absolute; top: 16px; right: 22px; color: var(--text); font-size: 34px; line-height: 1; background: none; border: 0; cursor: pointer; }
 
   /* Strip */
   .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-2); margin-top: 72px; }
@@ -100,12 +120,6 @@
   .card h3 i { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--accent);
     border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; background: var(--bg-2); }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
-  .card.wide { grid-column: span 3; display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; }
-  .card.wide h3 { font-size: 20px; }
-  .verdicts { display: flex; flex-direction: column; gap: 10px; }
-  .verdict { display: flex; align-items: center; gap: 12px; font-size: 15px; background: var(--bg-2);
-    border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
-  .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
 
   /* Formats */
   .formats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
@@ -139,16 +153,18 @@
 
   @media (max-width: 900px) {
     .grid { grid-template-columns: repeat(2, 1fr); }
-    .card.wide { grid-column: span 2; grid-template-columns: 1fr; }
-    .two, .dl { grid-template-columns: 1fr; }
+    .two, .dl, .demo-row { grid-template-columns: 1fr; }
+    .demo-row.flip { grid-template-columns: 1fr; }
+    .demo-row.flip .demo-text { order: 0; }
+    .demo-row { gap: 18px; margin-bottom: 48px; }
     .strip .wrap { grid-template-columns: repeat(2, 1fr); }
     nav.links a.hide-sm { display: none; }
   }
   @media (max-width: 600px) {
     .grid { grid-template-columns: 1fr; }
-    .card.wide { grid-column: span 1; }
     nav.links { gap: 14px; font-size: 14px; }
     .brand { white-space: nowrap; font-size: 15px; }
+    nav.links a.hide-xs { display: none; }
     .hero { padding-top: 60px; }
   }
 </style>
@@ -162,7 +178,8 @@
       Bootleg Toolbox
     </a>
     <nav class="links">
-      <a href="#features">Features</a>
+      <a class="hide-xs" href="#demos">See it</a>
+      <a class="hide-xs" href="#features">Features</a>
       <a class="hide-sm" href="#cli">Command line</a>
       <a href="#download">Download</a>
       <a class="hide-sm" href="https://github.com/bootleg-toolbox-group/bootleg-toolbox/wiki">Docs</a>
@@ -191,7 +208,7 @@
       <p class="sub-cta">Single executable, nothing to install · <a href="https://github.com/bootleg-toolbox-group/bootleg-toolbox/releases">All releases and release notes</a></p>
 
       <div class="shot">
-        <img src="https://raw.githubusercontent.com/bootleg-toolbox-group/bootleg-toolbox/main/docs/screenshots/main.png" alt="Bootleg Toolbox main window showing a concert folder with per-track format, length, MD5 and sector boundary status" width="1600" height="1000" loading="eager">
+        <video class="demo" src="media/add-show.mp4" poster="media/add-show-poster.jpg" width="1600" height="1000" muted loop playsinline preload="metadata" aria-label="A concert folder is dragged onto Bootleg Toolbox and its tracks are listed with format, length and status"></video>
       </div>
     </div>
   </div>
@@ -205,25 +222,40 @@
     </div>
   </div>
 
+  <section id="demos">
+    <div class="wrap">
+      <h2>See it in action</h2>
+      <p class="section-lead">Real recordings of Bootleg Toolbox at work on a real show. Click any video to watch it full size.</p>
+      <div class="demo-row">
+        <div class="demo-text"><h3>Is it really lossless?</h3><p>Run <b>Check › Lossless?</b> and every track gets a verdict. Here, one track of an otherwise clean show was converted from an MP3 and back: Bootleg Toolbox flags it as <em>Lossy (MP3 traces)</em> and shows the spectrogram.</p><button class="enlarge" data-src="media/lossless.mp4" data-poster="media/lossless-poster.jpg" type="button">Watch full size</button></div>
+        <div class="demo-media"><video class="demo" src="media/lossless.mp4" poster="media/lossless-poster.jpg" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Check › Lossless? on a show with one transcoded track: seven tracks are marked Lossless, track 03 is flagged Lossy (MP3 traces), then its spectrogram opens"></video></div>
+      </div>
+      <div class="demo-row flip">
+        <div class="demo-text"><h3>Not just a verdict: the reasons</h3><p>Click a verdict to read the full diagnosis: coding traces, frequency content, stereo and bit depth, the evidence, and the reasoning that led to the conclusion.</p><button class="enlarge" data-src="media/lossless-report.mp4" data-poster="media/lossless-report-poster.jpg" type="button">Watch full size</button></div>
+        <div class="demo-media"><video class="demo" src="media/lossless-report.mp4" poster="media/lossless-report-poster.jpg" width="1280" height="800" muted loop playsinline preload="none" aria-label="The diagnosis window for track 03 scrolls from the summary down to the reasoning, which concludes the file was decoded from an MP3"></video></div>
+      </div>
+      <div class="demo-row">
+        <div class="demo-text"><h3>Checksums in one click</h3><p>Create .ffp and .st5 files for the whole show, then verify them. Every track is checked, and you get a clear summary.</p><button class="enlarge" data-src="media/checksums.mp4" data-poster="media/checksums-poster.jpg" type="button">Watch full size</button></div>
+        <div class="demo-media"><video class="demo" src="media/checksums.mp4" poster="media/checksums-poster.jpg" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Checksums are created for the show, then Verify reports all 16 checksums OK"></video></div>
+      </div>
+      <div class="demo-row flip">
+        <div class="demo-text"><h3>Catch damaged files before you trade them</h3><p>Verify decodes the audio, so it finds what a quick header check misses. A damaged copy of the same show is caught straight away, down to the exact track.</p><button class="enlarge" data-src="media/verify-error.mp4" data-poster="media/verify-error-poster.jpg" type="button">Watch full size</button></div>
+        <div class="demo-media"><video class="demo" src="media/verify-error.mp4" poster="media/verify-error-poster.jpg" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Verify runs on a clean show and on a damaged copy: the clean one is green, the copy is flagged with a ST5 error on track 05"></video></div>
+      </div>
+      <div class="demo-row">
+        <div class="demo-text"><h3>Torrents for your tracker</h3><p>Create private torrents for DIME, The Traders' Den or any other tracker, and the log tells you exactly where the .torrent was saved.</p><button class="enlarge" data-src="media/torrent.mp4" data-poster="media/torrent-poster.jpg" type="button">Watch full size</button></div>
+        <div class="demo-media"><video class="demo" src="media/torrent.mp4" poster="media/torrent-poster.jpg" width="1600" height="1000" muted loop playsinline preload="none" aria-label="A private torrent is created for the show and the log confirms where it was saved"></video></div>
+      </div>
+    </div>
+  </section>
+
   <section id="features">
     <div class="wrap">
       <h2>Everything a trader needs, in one window</h2>
       <p class="section-lead">From the moment a show lands on your disk to the moment you seed it: verify it, find out what it really is, fix it, tag it and share it.</p>
 
       <div class="grid">
-        <div class="card wide">
-          <div>
-            <h3>Lossless? <i>analysis</i></h3>
-            <p>Find out whether a "lossless" show really is. Bootleg Toolbox looks for lossy sources and transcodes (MP3, MP2, AAC), upsampling, fake 24-bit files, lossyWAV and FM broadcasts, and spots lossy sections inside otherwise clean files. Each verdict comes with a spectrogram you can view, copy or save as PNG.</p>
-          </div>
-          <div class="verdicts" aria-label="Example verdicts">
-            <div class="verdict"><span class="dot" style="background:var(--ok)"></span>Likely lossless</div>
-            <div class="verdict"><span class="dot" style="background:#5b8dd6"></span>Unclear: worth a closer look</div>
-            <div class="verdict"><span class="dot" style="background:var(--accent)"></span>Suspicious sections detected</div>
-            <div class="verdict"><span class="dot" style="background:#d6504a"></span>Lossy source or transcode</div>
-          </div>
-        </div>
-
+        <div class="card"><h3>Lossless? <i>analysis</i></h3><p>Detects lossy sources and transcodes (MP3, MP2, AAC), upsampling, fake 24-bit, lossyWAV and FM broadcasts, with a full written diagnosis and a spectrogram.</p></div>
         <div class="card"><h3>Checksums <i>ffp · st5 · md5 · sfv</i></h3><p>Create and verify fingerprint and checksum files. Verify reports exactly what failed and lists files missing from the checksum file.</p></div>
         <div class="card"><h3>Decode test</h3><p>Fully decode every file to catch damaged or truncated tracks before you trade them.</p></div>
         <div class="card"><h3>File details</h3><p>Format, length, CD-readiness, MD5 and sector boundary errors, per track and for the whole show.</p></div>
@@ -308,7 +340,48 @@
   </div>
 </footer>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Video player">
+  <button class="close" type="button" aria-label="Close">&times;</button>
+  <video id="lightbox-video" controls loop playsinline muted></video>
+</div>
+
 <script>
+  // Play demo videos only while visible; open them full size on click
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var vids = document.querySelectorAll('video.demo');
+    if ('IntersectionObserver' in window && !reduce) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else { v.pause(); }
+        });
+      }, { threshold: 0.4 });
+      vids.forEach(function (v) { io.observe(v); });
+    } else {
+      vids.forEach(function (v) { v.controls = true; v.preload = 'metadata'; });
+    }
+
+    var box = document.getElementById('lightbox'), bv = document.getElementById('lightbox-video');
+    function open(src, poster) {
+      vids.forEach(function (v) { v.pause(); });
+      bv.poster = poster; bv.src = src; box.classList.add('open'); document.body.style.overflow = 'hidden';
+      var p = bv.play(); if (p && p.catch) p.catch(function () {});
+    }
+    function close() {
+      bv.pause(); bv.removeAttribute('src'); bv.load(); box.classList.remove('open'); document.body.style.overflow = '';
+      vids.forEach(function (v) {
+        var r = v.getBoundingClientRect();
+        if (!reduce && r.top < innerHeight && r.bottom > 0) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      });
+    }
+    vids.forEach(function (v) { v.addEventListener('click', function () { open(v.getAttribute('src'), v.getAttribute('poster')); }); });
+    document.querySelectorAll('.enlarge').forEach(function (b) { b.addEventListener('click', function () { open(b.dataset.src, b.dataset.poster); }); });
+    box.addEventListener('click', function (e) { if (e.target !== bv) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
+  })();
+
   // Decorative waveform in the hero background
   (function () {
     var svg = document.getElementById('wave');
