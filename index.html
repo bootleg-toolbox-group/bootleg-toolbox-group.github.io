@@ -207,6 +207,50 @@
     nav.links a.hide-xs { display: none; }
     .hero { padding-top: 60px; }
   }
+
+  /* ---- shared: hint, watch pill, tabs, lightbox ---- */
+  .hint { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; margin: -24px 0 32px; }
+  .play-dot { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent); color: #1a1208; flex: none; }
+  .play-dot svg { width: 10px; height: 10px; margin-left: 2px; }
+  .watch { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--accent); font-size: 14px; font-weight: 600; }
+  .watch .play-dot { width: 20px; height: 20px; transition: transform .2s ease; }
+  .tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid var(--line); }
+  .tabs:empty { display: none; }
+  .tabs button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 7px; border: 0; background: none; color: var(--muted); cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--accent); color: #1a1208; font-weight: 600; }
+  .tabs button:not([aria-selected="true"]):hover { color: var(--text); }
+  .lightbox { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 4vh 4vw;
+    background: rgba(8,6,5,0.9); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  .lightbox.open { opacity: 1; pointer-events: auto; }
+  .lb-inner { width: min(1300px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 12px; transform: scale(.97); transition: transform .25s ease; }
+  .lightbox.open .lb-inner { transform: none; }
+  .lb-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .lb-head h3 { margin: 0; font-size: 20px; }
+  .lb-inner video { width: 100%; max-height: calc(92vh - 120px); object-fit: contain; border-radius: 12px; background: #faf7f2; box-shadow: 0 30px 90px rgba(0,0,0,.7); }
+  .lb-cap { margin: 0; color: var(--muted); font-size: 15px; }
+  .lb-close { position: absolute; top: 14px; right: 20px; color: var(--text); font-size: 36px; line-height: 1; background: none; border: 0; cursor: pointer; }
+  .has-video { cursor: pointer; }
+  .has-video:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .grid .card:not(.has-video):hover { transform: none; box-shadow: none; }
+  .grid .card.active { border-color: var(--accent); background-color: #2b231c; transform: none; }
+  .grid .card.active::after { content: ""; position: absolute; left: 50%; bottom: -1px; width: 18px; height: 18px; background: #1c1815;
+    border-left: 1px solid var(--accent); border-top: 1px solid var(--accent); transform: translate(-50%, 50%) rotate(45deg); }
+  .grid .card.active { overflow: visible; }
+  .grid .card.active .watch { color: var(--text); }
+  .expand { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease, margin .4s ease; margin: -9px 0; }
+  .expand.open { grid-template-rows: 1fr; margin: 0; }
+  .expand-inner { overflow: hidden; min-height: 0; }
+  .expand-box { margin-top: 4px; border: 1px solid var(--accent); border-radius: var(--radius); background: #1c1815; padding: 22px;
+    display: grid; grid-template-columns: 1fr 2.4fr; gap: 26px; align-items: center; }
+  .expand-box h3 { margin: 0 0 8px; font-size: 22px; }
+  .expand-box p { color: var(--muted); margin: 14px 0 0; }
+  .expand-box video { display: block; width: 100%; border-radius: 10px; background: #faf7f2; cursor: zoom-in; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
+  .expand-close { margin-top: 18px; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .expand-close:hover { color: var(--text); border-color: var(--accent); }
+  @media (max-width: 900px) { .expand-box { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -218,7 +262,6 @@
       Bootleg Toolbox
     </a>
     <nav class="links">
-      <a class="hide-xs" href="#demos">See it</a>
       <a class="hide-xs" href="#features">Features</a>
       <a class="hide-sm" href="#cli">Command line</a>
       <a href="#download">Download</a>
@@ -262,55 +305,25 @@
     </div>
   </div>
 
-  <section id="demos">
-    <div class="wrap">
-      <h2>See it in action</h2>
-      <p class="section-lead">Real recordings of Bootleg Toolbox at work on a real show. Click any video to watch it full size.</p>
-      <div class="demo-row">
-        <div class="demo-text"><h3>Is it really lossless?</h3><p>Run <b>Check › Lossless?</b> and every track gets a verdict. Here, one track of an otherwise clean show was converted from an MP3 and back: Bootleg Toolbox flags it as <em>Lossy (MP3 traces)</em> and shows the spectrogram.</p><button class="enlarge" data-src="media/lossless.mp4" data-poster="media/lossless-poster.jpg" type="button">Watch full size</button></div>
-        <div class="demo-media"><video class="demo" src="media/lossless.mp4" poster="media/lossless-poster.jpg" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Check › Lossless? on a show with one transcoded track: seven tracks are marked Lossless, track 03 is flagged Lossy (MP3 traces), then its spectrogram opens"></video></div>
-      </div>
-      <div class="demo-row flip">
-        <div class="demo-text"><h3>Not just a verdict: the reasons</h3><p>Click a verdict to read the full diagnosis: coding traces, frequency content, stereo and bit depth, the evidence, and the reasoning that led to the conclusion.</p><button class="enlarge" data-src="media/lossless-report.mp4" data-poster="media/lossless-report-poster.jpg" type="button">Watch full size</button></div>
-        <div class="demo-media"><video class="demo" src="media/lossless-report.mp4" poster="media/lossless-report-poster.jpg" width="1280" height="800" muted loop playsinline preload="none" aria-label="The diagnosis window for track 03 scrolls from the summary down to the reasoning, which concludes the file was decoded from an MP3"></video></div>
-      </div>
-      <div class="demo-row">
-        <div class="demo-text"><h3>Checksums in one click</h3><p>Create .ffp and .st5 files for the whole show, then verify them. Every track is checked, and you get a clear summary.</p><button class="enlarge" data-src="media/checksums.mp4" data-poster="media/checksums-poster.jpg" type="button">Watch full size</button></div>
-        <div class="demo-media"><video class="demo" src="media/checksums.mp4" poster="media/checksums-poster.jpg" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Checksums are created for the show, then Verify reports all 16 checksums OK"></video></div>
-      </div>
-      <div class="demo-row flip">
-        <div class="demo-text"><h3>Catch damaged files before you trade them</h3><p>Verify decodes the audio, so it finds what a quick header check misses. A damaged copy of the same show is caught straight away, down to the exact track.</p><button class="enlarge" data-src="media/verify-error.mp4" data-poster="media/verify-error-poster.jpg" type="button">Watch full size</button></div>
-        <div class="demo-media"><video class="demo" src="media/verify-error.mp4" poster="media/verify-error-poster.jpg" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Verify runs on a clean show and on a damaged copy: the clean one is green, the copy is flagged with a ST5 error on track 05"></video></div>
-      </div>
-      <div class="demo-row">
-        <div class="demo-text"><h3>Torrents for your tracker</h3><p>Create private torrents for DIME, The Traders' Den or any other tracker, and the log tells you exactly where the .torrent was saved.</p><button class="enlarge" data-src="media/torrent.mp4" data-poster="media/torrent-poster.jpg" type="button">Watch full size</button></div>
-        <div class="demo-media"><video class="demo" src="media/torrent.mp4" poster="media/torrent-poster.jpg" width="1600" height="1000" muted loop playsinline preload="none" aria-label="A private torrent is created for the show and the log confirms where it was saved"></video></div>
-      </div>
-      <div class="demo-row flip">
-        <div class="demo-text"><h3>A card to show off your show</h3><p>One click on <b>Share › Share card…</b> saves a ready-to-post image in the show folder: artist, date and venue, format, the checks it passed, and a spectrogram. Perfect for a forum post or a trade request.</p><button class="enlarge" data-src="media/share-card.mp4" data-poster="media/share-card-poster.jpg" type="button">Watch full size</button></div>
-        <div class="demo-media"><video class="demo" src="media/share-card.mp4" poster="media/share-card-poster.jpg" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Share card is chosen from the Share menu; the saved image appears, showing the show details, four green checks and a spectrogram"></video></div>
-      </div>
-    </div>
-  </section>
-
   <section id="features">
     <div class="wrap">
       <h2>Everything a trader needs, in one window</h2>
       <p class="section-lead">From the moment a show lands on your disk to the moment you seed it: verify it, find out what it really is, fix it, tag it and share it.</p>
 
+<p class="hint"><span class="play-dot"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M1 0.5v9l8-4.5z"/></svg></span>Cards with a play button open a short video right below: click one to see it in action.</p>
       <div class="grid">
-        <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h2l2-6 3 13 3-16 3 13 2-6 1 2h4"/></svg></span><h3>Lossless? <i>analysis</i></h3><p>Detects lossy sources and transcodes (MP3, MP2, AAC), upsampling, fake 24-bit, lossyWAV and FM broadcasts, with a full written diagnosis and a spectrogram.</p></div>
-        <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Checksums <i>ffp · st5 · md5 · sfv</i></h3><p>Create and verify fingerprint and checksum files. Verify reports exactly what failed and lists files missing from the checksum file.</p></div>
+        <div class="card has-video" data-i="0" data-title="Lossless?"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h2l2-6 3 13 3-16 3 13 2-6 1 2h4"/></svg></span><h3>Lossless? <i>analysis</i></h3><p>Detects lossy sources and transcodes (MP3, MP2, AAC), upsampling, fake 24-bit, lossyWAV and FM broadcasts, with a full written diagnosis and a spectrogram.</p><span class="watch"><span class="play-dot"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M1 0.5v9l8-4.5z"/></svg></span>Watch 2 clips</span></div>
+        <div class="card has-video" data-i="1" data-title="Checksums"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Checksums <i>ffp · st5 · md5 · sfv</i></h3><p>Create and verify fingerprint and checksum files. Verify reports exactly what failed and lists files missing from the checksum file.</p><span class="watch"><span class="play-dot"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M1 0.5v9l8-4.5z"/></svg></span>Watch 2 clips</span></div>
         <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg></span><h3>Decode test</h3><p>Fully decode every file to catch damaged or truncated tracks before you trade them.</p></div>
-        <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span><h3>File details</h3><p>Format, length, CD-readiness, MD5 and sector boundary errors, per track and for the whole show.</p></div>
+        <div class="card has-video" data-i="3" data-title="File details"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span><h3>File details</h3><p>Format, length, CD-readiness, MD5 and sector boundary errors, per track and for the whole show.</p><span class="watch"><span class="play-dot"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M1 0.5v9l8-4.5z"/></svg></span>Watch it in action</span></div>
         <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><h3>SBE fix</h3><p>Repair sector boundary errors and write fixed FLAC copies, leaving your originals untouched.</p></div>
-        <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></span><h3>Torrents</h3><p>Create private torrents for DIME, The Traders' Den and other trackers, and check an existing torrent piece by piece.</p></div>
+        <div class="card has-video" data-i="5" data-title="Torrents"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></span><h3>Torrents</h3><p>Create private torrents for DIME, The Traders' Den and other trackers, and check an existing torrent piece by piece.</p><span class="watch"><span class="play-dot"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M1 0.5v9l8-4.5z"/></svg></span>Watch it in action</span></div>
         <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></span><h3>Conversions</h3><p>To verified FLAC (levels 0–8), WAV, or MP3 copies at 320 kbps CBR or V0. WAV files can also be cleaned up to canonical headers without touching the audio.</p></div>
         <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.2"/></svg></span><h3>Speed analysis</h3><p>Estimate tape speed errors and the correction needed to bring a show back to pitch.</p></div>
         <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg></span><h3>Tag &amp; rename</h3><p>Read info files, write FLAC tags and rename tracks, with every change undoable for 30 days.</p></div>
         <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></span><h3>setlist.fm</h3><p>Pull the setlist for a show and write it to your tags, using your own setlist.fm API key.</p></div>
         <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></svg></span><h3>Video sources</h3><p>MediaInfo-style summaries and audio extraction from DVD-Video folders, MKV and MP4.</p></div>
-        <div class="card"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></span><h3>Share card &amp; helpers</h3><p>Save a ready-to-post image of a show and its checks, copy show details to the clipboard, and open folders straight from Explorer, Dolphin, Nautilus or Nemo.</p></div>
+        <div class="card has-video" data-i="11" data-title="Share card &amp; helpers"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></span><h3>Share card &amp; helpers</h3><p>Save a ready-to-post image of a show and its checks, copy show details to the clipboard, and open folders straight from Explorer, Dolphin, Nautilus or Nemo.</p><span class="watch"><span class="play-dot"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M1 0.5v9l8-4.5z"/></svg></span>Watch it in action</span></div>
       </div>
 
       <h3 style="margin:48px 0 12px;font-size:17px">Reads what collectors actually have</h3>
@@ -399,56 +412,16 @@
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Video player">
-  <button class="close" type="button" aria-label="Close">&times;</button>
-  <video id="lightbox-video" controls loop playsinline muted></video>
+  <button class="lb-close" type="button" aria-label="Close">&times;</button>
+  <div class="lb-inner">
+    <div class="lb-head"><h3 id="lb-title"></h3><div class="tabs" id="lb-tabs"></div></div>
+    <video id="lb-video" controls loop playsinline muted></video>
+    <p class="lb-cap" id="lb-cap"></p>
+  </div>
 </div>
 
 <script>
-  // Play demo videos only while visible; open them full size on click
-  (function () {
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var vids = document.querySelectorAll('video.demo');
-    if ('IntersectionObserver' in window && !reduce) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          var v = e.target;
-          if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-          else { v.pause(); }
-        });
-      }, { threshold: 0.4 });
-      vids.forEach(function (v) { io.observe(v); });
-    } else {
-      vids.forEach(function (v) { v.controls = true; v.preload = 'metadata'; });
-    }
-
-    // Amber glow that follows the mouse inside feature cards
-    document.querySelectorAll('.grid .card').forEach(function (c) {
-      c.addEventListener('mousemove', function (e) {
-        var r = c.getBoundingClientRect();
-        c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
-    });
-
-    var box = document.getElementById('lightbox'), bv = document.getElementById('lightbox-video');
-    function open(src, poster) {
-      vids.forEach(function (v) { v.pause(); });
-      bv.poster = poster; bv.src = src; box.classList.add('open'); document.body.style.overflow = 'hidden';
-      var p = bv.play(); if (p && p.catch) p.catch(function () {});
-    }
-    function close() {
-      bv.pause(); bv.removeAttribute('src'); bv.load(); box.classList.remove('open'); document.body.style.overflow = '';
-      vids.forEach(function (v) {
-        var r = v.getBoundingClientRect();
-        if (!reduce && r.top < innerHeight && r.bottom > 0) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-      });
-    }
-    vids.forEach(function (v) { v.addEventListener('click', function () { open(v.getAttribute('src'), v.getAttribute('poster')); }); });
-    document.querySelectorAll('.enlarge').forEach(function (b) { b.addEventListener('click', function () { open(b.dataset.src, b.dataset.poster); }); });
-    box.addEventListener('click', function (e) { if (e.target !== bv) close(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
-  })();
-
+(function () {
   // Decorative waveform in the hero background
   (function () {
     var svg = document.getElementById('wave');
@@ -465,6 +438,94 @@
     }
     svg.innerHTML = out;
   })();
+
+  var CLIPS = {"0": [{"src": "media/lossless.mp4", "poster": "media/lossless-poster.jpg", "label": "Verdict", "cap": "Check \u203a Lossless? flags the transcoded track 03 as Lossy (MP3 traces) and opens its spectrogram."}, {"src": "media/lossless-report.mp4", "poster": "media/lossless-report-poster.jpg", "label": "Diagnosis", "cap": "Click a verdict to read the full diagnosis, down to the reasoning behind it."}], "1": [{"src": "media/checksums.mp4", "poster": "media/checksums-poster.jpg", "label": "Create & verify", "cap": "Create .ffp and .st5 files for the whole show, then verify them: all 16 checksums OK."}, {"src": "media/verify-error.mp4", "poster": "media/verify-error-poster.jpg", "label": "Damaged copy", "cap": "Verify decodes the audio, so a damaged copy is caught at once, down to the exact track."}], "3": [{"src": "media/add-show.mp4", "poster": "media/add-show-poster.jpg", "label": "Drop a show", "cap": "Drop a folder and every track is listed with its format, length, MD5 and SBE status."}], "5": [{"src": "media/torrent.mp4", "poster": "media/torrent-poster.jpg", "label": "Create a torrent", "cap": "A private torrent is created for the show, and the log tells you exactly where it was saved."}], "11": [{"src": "media/share-card.mp4", "poster": "media/share-card-poster.jpg", "label": "Share card", "cap": "Share \u203a Share card\u2026 saves a ready-to-post image with the show's checks and a spectrogram."}], "hero": {"src": "media/add-show.mp4", "poster": "media/add-show-poster.jpg", "label": "Drop a show", "cap": "Drop a folder and every track is listed with its format, length, MD5 and SBE status."}};
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+
+  // hero video: play while visible
+  var hero = document.querySelector('.shot video');
+  if (hero) {
+    if ('IntersectionObserver' in window && !reduce) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? play(hero) : hero.pause(); }); }, { threshold: 0.4 }).observe(hero);
+    } else { hero.controls = true; }
+  }
+
+  // tabs helper: builds clip tabs into `tabs`, calls show(i)
+  function buildTabs(tabs, clips, show) {
+    tabs.innerHTML = '';
+    if (clips.length < 2) return;
+    clips.forEach(function (c, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = c.label; b.setAttribute('role', 'tab');
+      b.addEventListener('click', function (e) { e.stopPropagation(); show(i); });
+      tabs.appendChild(b);
+    });
+  }
+  function markTab(tabs, i) { Array.prototype.forEach.call(tabs.children, function (b, j) { b.setAttribute('aria-selected', i === j ? 'true' : 'false'); }); }
+
+  // lightbox
+  var box = document.getElementById('lightbox');
+  function openLightbox(title, clips, start) {
+    var v = document.getElementById('lb-video'), tabs = document.getElementById('lb-tabs'), cap = document.getElementById('lb-cap');
+    document.getElementById('lb-title').textContent = title;
+    function show(i) { var c = clips[i]; v.poster = c.poster; v.src = c.src; cap.textContent = c.cap; markTab(tabs, i); play(v); }
+    buildTabs(tabs, clips, show); show(start || 0);
+    if (hero) hero.pause();
+    box.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    var v = document.getElementById('lb-video'); v.pause(); v.removeAttribute('src'); v.load();
+    box.classList.remove('open'); document.body.style.overflow = '';
+    if (hero && !reduce) play(hero);
+  }
+  box.addEventListener('click', function (e) { if (e.target === box) closeLightbox(); });
+  box.querySelector('.lb-close').addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) closeLightbox(); });
+  if (hero) hero.addEventListener('click', function () { openLightbox('Drop a show', [CLIPS.hero], 0); });
+
+  // amber glow following the mouse on feature cards
+  document.querySelectorAll('.grid .card').forEach(function (c) {
+    c.addEventListener('mousemove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+  });
+
+  // keyboard activation for clickable elements
+  function clickable(el, fn) {
+    el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
+    el.addEventListener('click', fn);
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(e); } });
+  }
+
+  var grid = document.querySelector('.grid'), openCard = null;
+  function closePanel(instant) {
+    var p = grid.querySelector('.expand'); if (!p) return;
+    var v = p.querySelector('video'); if (v) v.pause();
+    if (openCard) openCard.classList.remove('active'); openCard = null;
+    if (instant) { p.remove(); return; }
+    p.classList.remove('open'); setTimeout(function () { p.remove(); }, 400);
+  }
+  function openPanel(card) {
+    var same = card === openCard; closePanel(true); if (same) return;
+    var cards = Array.prototype.filter.call(grid.children, function (c) { return c.classList.contains('card'); });
+    var top = card.offsetTop, last = card;
+    cards.forEach(function (c) { if (c.offsetTop === top) last = c; });
+    var clips = CLIPS[card.dataset.i];
+    var p = document.createElement('div'); p.className = 'expand';
+    p.innerHTML = '<div class="expand-inner"><div class="expand-box"><div><h3></h3><div class="tabs"></div><p></p>' +
+      '<button class="expand-close" type="button">Close</button></div><video muted loop playsinline></video></div></div>';
+    p.querySelector('h3').textContent = card.dataset.title;
+    var v = p.querySelector('video'), tabs = p.querySelector('.tabs'), cap = p.querySelector('p');
+    function show(i) { var c = clips[i]; v.poster = c.poster; v.src = c.src; cap.textContent = c.cap; markTab(tabs, i); play(v); }
+    buildTabs(tabs, clips, show); show(0);
+    p.querySelector('.expand-close').addEventListener('click', function () { closePanel(false); });
+    v.addEventListener('click', function () { var i = Array.prototype.findIndex.call(tabs.children, function (b) { return b.getAttribute('aria-selected') === 'true'; }); v.pause(); openLightbox(card.dataset.title, clips, Math.max(0, i)); });
+    last.after(p); card.classList.add('active'); openCard = card;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { p.classList.add('open'); }); });
+    setTimeout(function () { p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); }, 420);
+  }
+  document.querySelectorAll('.card.has-video').forEach(function (c) { clickable(c, function () { openPanel(c); }); });
+  var lastW = innerWidth; addEventListener('resize', function () { if (innerWidth !== lastW) { lastW = innerWidth; closePanel(true); } });
+
+})();
 </script>
 </body>
 </html>
