@@ -8,8 +8,11 @@
 <meta property="og:title" content="Bootleg Toolbox">
 <meta property="og:description" content="A modern, open-source take on Trader's Little Helper for lossless concert recordings.">
 <meta property="og:type" content="website">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://bootlegtoolbox.com/">
-<meta property="og:image" content="https://bootlegtoolbox.com/media/screenshot-home.png">
+<meta property="og:image" content="https://bootlegtoolbox.com/media/share-card.png">
 <link rel="canonical" href="https://bootlegtoolbox.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314110f'/%3E%3Ccircle cx='22' cy='32' r='11' fill='none' stroke='%23f2a541' stroke-width='5'/%3E%3Ccircle cx='42' cy='32' r='11' fill='none' stroke='%23f2a541' stroke-width='5'/%3E%3C/svg%3E">
 <style>
@@ -144,6 +147,12 @@
     border-radius: 0 10px 10px 0; color: var(--muted); font-size: 15px; }
   .note code { color: var(--text); }
 
+  /* Featured */
+  .featured { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 22px 32px; }
+  .featured span { color: var(--muted); font-size: 14px; letter-spacing: 1px; text-transform: uppercase; font-family: var(--mono); width: 100%; text-align: center; }
+  .featured img { display: block; height: 64px; width: auto; }
+  .featured a:hover { opacity: .85; }
+
   /* Footer */
   footer { margin-top: 100px; border-top: 1px solid var(--line); padding: 36px 0 48px; color: var(--muted); font-size: 14px; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
@@ -246,6 +255,10 @@
         <div class="demo-text"><h3>Torrents for your tracker</h3><p>Create private torrents for DIME, The Traders' Den or any other tracker, and the log tells you exactly where the .torrent was saved.</p><button class="enlarge" data-src="media/torrent.mp4" data-poster="media/torrent-poster.jpg" type="button">Watch full size</button></div>
         <div class="demo-media"><video class="demo" src="media/torrent.mp4" poster="media/torrent-poster.jpg" width="1600" height="1000" muted loop playsinline preload="none" aria-label="A private torrent is created for the show and the log confirms where it was saved"></video></div>
       </div>
+      <div class="demo-row flip">
+        <div class="demo-text"><h3>A card to show off your show</h3><p>One click on <b>Share › Share card…</b> saves a ready-to-post image in the show folder: artist, date and venue, format, the checks it passed, and a spectrogram. Perfect for a forum post or a trade request.</p><button class="enlarge" data-src="media/share-card.mp4" data-poster="media/share-card-poster.jpg" type="button">Watch full size</button></div>
+        <div class="demo-media"><video class="demo" src="media/share-card.mp4" poster="media/share-card-poster.jpg" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Share card is chosen from the Share menu; the saved image appears, showing the show details, four green checks and a spectrogram"></video></div>
+      </div>
     </div>
   </section>
 
@@ -267,7 +280,7 @@
         <div class="card"><h3>setlist.fm</h3><p>Pull the setlist for a show and write it to your tags, using your own setlist.fm API key.</p></div>
         <div class="card"><h3>Video sources</h3><p>MediaInfo-style summaries and audio extraction from DVD-Video folders, MKV and MP4.</p></div>
         <div class="card"><h3>WAV clean-up</h3><p>Rewrite WAV files with canonical headers without changing a single audio sample.</p></div>
-        <div class="card"><h3>Upload helpers</h3><p>Copy show details to the clipboard, and open folders straight from Explorer, Dolphin, Nautilus or Nemo.</p></div>
+        <div class="card"><h3>Share card &amp; helpers</h3><p>Save a ready-to-post image of a show and its checks, copy show details to the clipboard, and open folders straight from Explorer, Dolphin, Nautilus or Nemo.</p></div>
       </div>
 
       <h3 style="margin:48px 0 4px;font-size:17px">Reads what collectors actually have</h3>
@@ -323,6 +336,17 @@
         <br><code>gh attestation verify bootleg-toolbox-windows-x86_64.exe --repo bootleg-toolbox-group/bootleg-toolbox</code>
         <br>SHA-256 checksums are also published with every release in <code>SHA256SUMS.txt</code>.
       </div>
+    </div>
+  </section>
+  <section id="featured">
+    <div class="wrap featured">
+      <span>Featured on</span>
+      <a href="https://alternativeto.net/software/bootleg-toolbox/about/?utm_source=badge&amp;utm_medium=referral" target="_blank" rel="noopener">
+        <img src="https://alternativeto.net/static/badges/badge-compact-color.svg" alt="Bootleg Toolbox | AlternativeTo" width="244" height="79" loading="lazy">
+      </a>
+      <a href="https://www.linuxlinks.com/bootleg-toolbox-verify-manage-lossless-concert-recordings/" target="_blank" rel="noopener">
+        <img src="https://www.linuxlinks.com/badges/linuxlinks-badge-black.png" alt="Featured on LinuxLinks" width="240" height="80" loading="lazy">
+      </a>
     </div>
   </section>
 </main>
